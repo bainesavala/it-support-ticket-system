@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Support Ticket Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <div>
+                <h1>IT Support Center</h1>
+                <p>IT Support Ticket Management System</p>
+            </div>
+            <span class="system-label">Support Portal</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Dashboard -->
+        <section class="dashboard">
+            <div class="stat-card">
+                <h3>Total Tickets</h3>
+                <p id="totalTickets">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Open Tickets</h3>
+                <p id="openTickets">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>In Progress</h3>
+                <p id="progressTickets">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Resolved</h3>
+                <p id="resolvedTickets">0</p>
+            </div>
+        </section>
+
+        <!-- Create Ticket -->
+        <section class="panel">
+            <h2>Create New Support Ticket</h2>
+
+            <form id="ticketForm">
+
+                <div class="form-group">
+                    <label for="employeeName">Employee Name</label>
+                    <input
+                        type="text"
+                        id="employeeName"
+                        placeholder="Enter employee name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="employeeEmail">Employee Email</label>
+                    <input
+                        type="email"
+                        id="employeeEmail"
+                        placeholder="Enter employee email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="ticketTitle">Ticket Title</label>
+                    <input
+                        type="text"
+                        id="ticketTitle"
+                        placeholder="Describe the issue briefly"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Issue Category</label>
+                    <select id="category" required>
+                        <option value="">Select category</option>
+                        <option value="Hardware">Hardware</option>
+                        <option value="Software">Software</option>
+                        <option value="Network">Network</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="priority">Priority</label>
+                    <select id="priority" required>
+                        <option value="">Select priority</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Issue Description</label>
+                    <textarea
+                        id="description"
+                        rows="4"
+                        placeholder="Explain the problem..."
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Submit Ticket
+                </button>
+
+            </form>
+        </section>
+
+        <!-- Ticket Management -->
+        <section class="panel">
+            <div class="section-heading">
+                <h2>Support Tickets</h2>
+                <span id="ticketCount">0 tickets</span>
+            </div>
+
+            <div class="controls">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search by ID, employee, title or category..."
+                >
+
+                <select id="statusFilter">
+                    <option value="All">All Statuses</option>
+                    <option value="Open">Open</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Employee</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ticketTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="emptyMessage" class="empty-message">
+                No support tickets found.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>IT Support Ticket Management System</p>
+        <p>&copy; 2026 Support Center</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
